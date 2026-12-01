@@ -15,12 +15,14 @@ interface TodoFormProps {
   task: string;//The current input value.
   setTask: (task: string) => void;//This is a function that receives a string.
   onAdd: () => void;//This is a function that doesn't receive anything.
+  isAdding: boolean;//This indicates whether the form is currently submitting.
 }
 
 function TodoForm({
   task,
   setTask,
-  onAdd
+  onAdd,
+  isAdding
 }: TodoFormProps) {
 
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {//is TypeScript telling us This event comes from an HTML form.
@@ -38,10 +40,13 @@ function TodoForm({
         onChange={(event) => setTask(event.target.value)}
       />
 
-      <button type="submit">
-        Add Task
+        <button
+        type="button"
+        onClick={onAdd}
+        disabled={isAdding || task.trim() === ""}
+      >
+        {isAdding ? "Adding..." : "Add Task"}
       </button>
-
     </form>
   );
 }
